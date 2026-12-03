@@ -88,6 +88,28 @@
   .race-link{font-weight:700;background:#ff6a1a;color:#fff;padding:12px 20px;border-radius:999px;font-size:15px}
   @media (max-width:640px){.race-band{padding:24px 20px}}
 
+
+  /* ---------- Hero in marathonkleuren (blauw/oranje) + skyline Singapore ---------- */
+  .hero{--sg-blue:#1b2796;--sg-orange:#ff6a1a;background:radial-gradient(120% 90% at 85% 10%,#2a3fd0 0%,rgba(42,63,208,0) 60%),linear-gradient(165deg,#101866 0%,#1b2796 55%,#2234b8 100%);color:#fff;overflow:hidden;padding-bottom:calc(13.9vw + 28px)}
+  .hero > .wrap{position:relative;z-index:2}
+  .hero .eyebrow{color:var(--sg-orange)}
+  .hero h1{color:#fff}
+  .hero h1 a{text-decoration-color:var(--sg-orange)}
+  .hero h1 a:hover{color:#ffd2b8}
+  .hero .sub{color:#fff}
+  .hero .ask{color:#dfe4ff}
+  .hero .ask em{color:var(--sg-orange)}
+  .hero .btn{background:var(--sg-orange);box-shadow:0 6px 20px rgba(255,106,26,.35)}
+  .hero .btn:hover{background:#e85a0c}
+  .hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.8);box-shadow:none}
+  .hero .btn.ghost:hover{background:#fff;color:var(--sg-blue)}
+  .hero .stamp{background:var(--sg-orange);color:#fff;border-color:#fff}
+  .hero .polaroid{box-shadow:0 12px 40px rgba(5,10,60,.45)}
+  .hero .race-band{box-shadow:0 10px 30px rgba(5,10,60,.35);outline:1px solid rgba(255,255,255,.18)}
+  .hero-route{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .hero-route path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+  .hero-skyline{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;z-index:1;color:var(--paper);pointer-events:none;display:block}
+
   /* ---------- Section basics ---------- */
   section{position:relative}
   .section{padding:80px 0}
@@ -274,6 +296,12 @@
 
 <!-- ================= HERO ================= -->
 <header class="hero" id="top">
+  <svg class="hero-route" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-40 260 C 160 200, 240 420, 420 380 S 640 160, 820 250 S 1040 520, 1220 430 S 1400 300, 1480 340" stroke="rgba(255,255,255,.07)" stroke-width="22"/>
+    <path d="M-40 620 C 260 560, 420 700, 700 640 S 1100 520, 1480 600" stroke="rgba(255,255,255,.05)" stroke-width="14"/>
+    <path d="M120 -20 C 180 200, 60 420, 200 820" stroke="rgba(255,255,255,.05)" stroke-width="10"/>
+    <path d="M-40 260 C 160 200, 240 420, 420 380 S 640 160, 820 250 S 1040 520, 1220 430 S 1400 300, 1480 340" stroke="#ff6a1a" stroke-opacity=".55" stroke-width="4" stroke-dasharray="1 14"/>
+  </svg>
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow"><span data-l="nl">6 december · Singapore</span><span data-l="en">6 December · Singapore</span></span>
@@ -302,6 +330,47 @@
       <span class="race-link"><span data-l="nl">Naar de BYD Marathon-website →</span><span data-l="en">Visit the BYD Marathon website →</span></span>
     </a>
   </div>
+  <svg class="hero-skyline" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">
+    <!-- Supertrees (Gardens by the Bay) -->
+    <polygon points="60,200 68,200 70,128 92,104 36,104 58,128"/>
+    <polygon points="108,200 116,200 118,108 144,80 80,80 106,108"/>
+    <polygon points="160,200 167,200 169,138 188,118 139,118 158,138"/>
+    <rect x="0" y="176" width="230" height="24"/>
+    <!-- Singapore Flyer -->
+    <circle cx="300" cy="104" r="62" fill="none" stroke="currentColor" stroke-width="5"/>
+    <g stroke="currentColor" stroke-width="1.6"><line x1="300" y1="42" x2="300" y2="166"/><line x1="238" y1="104" x2="362" y2="104"/><line x1="256" y1="60" x2="344" y2="148"/><line x1="344" y1="60" x2="256" y2="148"/></g>
+    <polygon points="282,200 300,150 318,200"/>
+    <rect x="240" y="178" width="130" height="22"/>
+    <!-- ArtScience Museum -->
+    <path d="M408 200 Q404 160 416 132 Q426 166 430 200 Z"/>
+    <path d="M428 200 Q428 148 446 116 Q454 160 452 200 Z"/>
+    <path d="M450 200 Q456 140 478 108 Q482 156 474 200 Z"/>
+    <path d="M472 200 Q484 148 508 124 Q506 166 494 200 Z"/>
+    <path d="M492 200 Q508 162 530 146 Q524 178 512 200 Z"/>
+    <rect x="400" y="186" width="120" height="14"/>
+    <!-- Marina Bay Sands -->
+    <polygon points="580,200 584,62 616,62 620,200"/>
+    <polygon points="652,200 656,56 688,56 692,200"/>
+    <polygon points="724,200 728,50 760,50 764,200"/>
+    <path d="M566 58 L792 44 L800 50 L572 64 Z"/>
+    <rect x="560" y="182" width="230" height="18"/>
+    <!-- Zakendistrict -->
+    <rect x="830" y="128" width="46" height="72"/>
+    <rect x="882" y="96" width="42" height="104"/>
+    <rect x="930" y="62" width="52" height="138"/>
+    <rect x="988" y="108" width="38" height="92"/>
+    <rect x="1032" y="40" width="48" height="160"/>
+    <rect x="1054" y="18" width="4" height="24"/>
+    <rect x="1086" y="84" width="44" height="116"/>
+    <rect x="1136" y="28" width="40" height="172"/>
+    <polygon points="1136,28 1156,10 1176,28"/>
+    <rect x="1182" y="100" width="52" height="100"/>
+    <rect x="1240" y="70" width="44" height="130"/>
+    <rect x="1290" y="116" width="48" height="84"/>
+    <rect x="1344" y="88" width="50" height="112"/>
+    <rect x="1400" y="134" width="40" height="66"/>
+    <rect x="0" y="194" width="1440" height="6"/>
+  </svg>
 </header>
 
 <!-- ================= WAAROM JAPAN ================= -->
