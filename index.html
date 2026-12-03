@@ -214,6 +214,7 @@
   .spot.wide>img{width:44%;min-height:100%;object-fit:cover}
   @media (max-width:640px){.spot.wide{flex-direction:column}.spot.wide>img{width:100%;aspect-ratio:16/10;min-height:0}}
   .spot>img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .spots.solo{grid-template-columns:minmax(0,680px)}
   .spots.lopsided{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
   .spot.small>img{aspect-ratio:1}
   .spot.small .spot-body{padding:12px 16px 14px}
@@ -672,14 +673,13 @@
     <article class="stop" id="hiroshima" style="--map:url(img/hiroshima-bg.jpg)">
       <div class="pin" aria-hidden="true">広島</div>
       <div class="stop-head"><h2>Hiroshima</h2><span class="dates"><span data-l="nl">4 – 6 januari</span><span data-l="en">4 – 6 January</span></span></div>
-      <p class="intro" data-l="nl">Hiroshima wordt natuurlijk een historisch tripje. Ik ben er voor het War Museum en het Peace Memorial Park, ter nagedachtenis aan WOII. Ter contrast hebben ze ook de toeristenattractie Okunoshima: het konijneneiland. Wie weet..</p>
-      <p class="intro" data-l="en">Hiroshima will of course be a historical trip. I’m there for the War Museum and the Peace Memorial Park, in remembrance of WWII. As a contrast, there’s also the tourist attraction Okunoshima: rabbit island. Who knows..</p>
-      <div class="spots lopsided">
+      <p class="intro" data-l="nl">Hiroshima wordt natuurlijk een historisch tripje. Ik ben er voor het War Museum en het Peace Memorial Park, ter nagedachtenis aan WOII.</p>
+      <p class="intro" data-l="en">Hiroshima will of course be a historical trip. I’m there for the War Museum and the Peace Memorial Park, in remembrance of WWII.</p>
+      <div class="spots solo">
         <div class="spot">
           <div class="duo-img"><img src="img/hiroshima-peace.jpg" alt="Hiroshima Peace Memorial"><img src="img/hiroshima-park.jpg" alt="Peace Memorial Park"></div>
           <div class="spot-body"><h3>Peace Memorial Park</h3><p data-l="nl">Ter nagedachtenis aan WOII.</p><p data-l="en">In remembrance of WWII.</p></div>
         </div>
-        <div class="spot small"><img src="img/konijneneiland.jpg" alt="Okunoshima" style="object-position:center 30%"><div class="spot-body"><h3>Okunoshima</h3></div></div>
       </div>
     </article>
 
