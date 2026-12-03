@@ -108,7 +108,7 @@
   .hero .race-band{box-shadow:0 10px 30px rgba(5,10,60,.35);outline:1px solid rgba(255,255,255,.18)}
   .hero-route{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
   .hero-route path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
-  .hero-skyline{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;z-index:1;color:var(--paper);pointer-events:none;display:block}
+  .hero-skyline{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;z-index:1;color:#101866;pointer-events:none;display:block}
 
 
   /* ---------- Sponsor-keuzevenster ---------- */
@@ -155,11 +155,23 @@
   @media (max-width:560px){.more-box{grid-template-columns:1fr}.more-box>img{width:100%;max-height:220px;object-fit:cover}}
 
   /* ---------- Why Japan ---------- */
-  .why{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .why-grid{display:grid;grid-template-columns:1fr 240px;gap:48px;align-items:center}
-  .why .photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transform:rotate(1.5deg);margin:0;max-width:240px}
-  .why .photo img{aspect-ratio:4/3;object-fit:cover;width:100%}
-  @media (max-width:860px){.why-grid{grid-template-columns:1fr}}
+  .why{background:#101866;color:#fff;position:relative;overflow:hidden;padding:110px 0 100px}
+  .why::before{content:"";position:absolute;top:0;right:0;bottom:0;width:60%;background:url(img/soph-1.jpg) 36% 24%/cover no-repeat}
+  .why::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101866 0%,#101866 40%,rgba(16,24,102,.82) 50%,rgba(16,24,102,.3) 72%,rgba(16,24,102,.08) 100%),linear-gradient(180deg,#101866 0%,rgba(16,24,102,.55) 12%,rgba(16,24,102,0) 32%,rgba(16,24,102,0) 75%,rgba(16,24,102,.65) 100%)}
+  .why .wrap{position:relative;z-index:1}
+  .why-grid{display:grid;grid-template-columns:minmax(0,600px)}
+  .why h2{color:#fff}
+  .why .lead{color:#e3e7ff;text-shadow:0 1px 12px rgba(10,14,60,.35)}
+  .why .term{color:#ffb38a;text-decoration-color:rgba(255,179,138,.55)}
+  .why .term:hover{text-decoration-color:#ffb38a}
+  .why .term::after{background:#ff6a1a}
+  .why .more-box{border-left-color:#ff6a1a;color:var(--ink)}
+  @media (max-width:860px){
+    .why{padding:0 0 72px}
+    .why::before{left:0;width:100%;bottom:auto;height:560px;background-position:30% 18%}
+    .why::after{background:linear-gradient(180deg,#101866 0px,rgba(16,24,102,.4) 50px,rgba(16,24,102,0) 120px,rgba(16,24,102,.15) 250px,rgba(16,24,102,.88) 380px,#101866 520px,#101866 100%)}
+    .why .wrap{padding-top:400px}
+  }
   .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 0;padding:0}
   .gallery figure{margin:0;position:relative;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
   .gallery img{width:100%;aspect-ratio:1;object-fit:cover}
@@ -202,6 +214,11 @@
   .spot.wide>img{width:44%;min-height:100%;object-fit:cover}
   @media (max-width:640px){.spot.wide{flex-direction:column}.spot.wide>img{width:100%;aspect-ratio:16/10;min-height:0}}
   .spot>img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .spots.lopsided{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
+  .spot.small>img{aspect-ratio:1}
+  .spot.small .spot-body{padding:12px 16px 14px}
+  .spot.small h3{font-size:18px;margin:0}
+  @media (max-width:640px){.spots.lopsided{grid-template-columns:1fr}.spot.small{flex-direction:row;align-items:center;max-width:320px}.spot.small>img{width:96px;flex:none}}
   .duo-img{display:grid;grid-template-columns:1fr 1fr;gap:3px;aspect-ratio:16/10}
   .duo-img img{width:100%;height:100%;object-fit:cover}
   .spot-body{padding:18px 20px 20px;flex:1}
@@ -393,7 +410,7 @@
 </header>
 
 <!-- ================= WAAROM JAPAN ================= -->
-<section class="section why" id="waarom">
+<section class="why" id="waarom" aria-label="Waarom Japan">
   <div class="wrap why-grid">
     <div>
       <h2><span data-l="nl">Waarom dan Japan?</span><span data-l="en">So why Japan?</span></h2>
@@ -427,9 +444,6 @@
         </div>
       </div></div></div>
     </div>
-    <figure class="photo">
-      <img src="img/soph-eten.jpg" alt="Soof">
-    </figure>
   </div>
 </section>
 
@@ -474,8 +488,7 @@
         <button class="term" aria-expanded="false" aria-controls="m-ryokan">Ryokan</button>.</p>
       <p class="intro" data-l="en">I’m taking the local train to Hakone, for Mount Fuji! Sadly it’s too cold in winter to hike up, but they came up with something for that: the
         <button class="term" aria-expanded="false" aria-controls="m-ryokan">Ryokan</button>.</p>
-      <div class="more" id="m-ryokan"><div class="more-in"><div class="more-box">
-        <img src="img/ryokan.jpg" alt="Ryokan">
+      <div class="more" id="m-ryokan"><div class="more-in"><div class="more-box noimg">
         <div>
           <p data-l="nl">Wat er gebeurt: een kamer met een strooien vloer, papieren deuren en een laag tafeltje. ’s Nachts slaap je op een futon. Je fladdert de hele dag in je kamerjas rond: de yukata. Als je die uit hebt, betekent dat dat je in een onsen zit: een warm hotspring-bad (daar staat Hakone om bekend). Je doet een kaiseki-diner, bestaande uit seizoensgebonden traditionele Japanse gerechten.</p>
           <p data-l="nl">Dit type overnachting gaat tot 1300 terug en is de Japanse traditionele en gastvrije manier om reizigers te verwelkomen en te verzorgen na een lange dag.</p>
@@ -484,9 +497,13 @@
         </div>
       </div></div></div>
       <div class="spots" style="margin-top:20px">
-        <div class="spot wide">
+        <div class="spot">
           <img src="img/fuji.jpg" alt="Mount Fuji">
           <div class="spot-body"><p class="when"><span data-l="nl">Uitzicht</span><span data-l="en">The view</span></p><h3>Mount Fuji</h3></div>
+        </div>
+        <div class="spot">
+          <img src="img/ryokan.jpg" alt="Ryokan">
+          <div class="spot-body"><p class="when"><span data-l="nl">Overnachten</span><span data-l="en">Staying the night</span></p><h3>Ryokan</h3></div>
         </div>
       </div>
     </article>
@@ -657,12 +674,12 @@
       <div class="stop-head"><h2>Hiroshima</h2><span class="dates"><span data-l="nl">4 – 6 januari</span><span data-l="en">4 – 6 January</span></span></div>
       <p class="intro" data-l="nl">Hiroshima wordt natuurlijk een historisch tripje. Ik ben er voor het War Museum en het Peace Memorial Park, ter nagedachtenis aan WOII. Ter contrast hebben ze ook de toeristenattractie Okunoshima: het konijneneiland. Wie weet..</p>
       <p class="intro" data-l="en">Hiroshima will of course be a historical trip. I’m there for the War Museum and the Peace Memorial Park, in remembrance of WWII. As a contrast, there’s also the tourist attraction Okunoshima: rabbit island. Who knows..</p>
-      <div class="spots">
+      <div class="spots lopsided">
         <div class="spot">
           <div class="duo-img"><img src="img/hiroshima-peace.jpg" alt="Hiroshima Peace Memorial"><img src="img/hiroshima-park.jpg" alt="Peace Memorial Park"></div>
           <div class="spot-body"><h3>Peace Memorial Park</h3><p data-l="nl">Ter nagedachtenis aan WOII.</p><p data-l="en">In remembrance of WWII.</p></div>
         </div>
-        <div class="spot"><img src="img/konijneneiland.jpg" alt="Okunoshima" style="object-position:center 30%"><div class="spot-body"><h3><span data-l="nl">Het konijneneiland</span><span data-l="en">Rabbit island</span></h3><p data-l="nl">Wie weet..</p><p data-l="en">Who knows..</p></div></div>
+        <div class="spot small"><img src="img/konijneneiland.jpg" alt="Okunoshima" style="object-position:center 30%"><div class="spot-body"><h3>Okunoshima</h3></div></div>
       </div>
     </article>
 
@@ -697,7 +714,7 @@
         <p class="lead" data-l="nl">Op 6 december werp ik mezelf op de <a href="https://singaporeinternationalmarathon.com" target="_blank" rel="noopener">Singapore BYD Marathon</a> om geld op te halen voor mijn tijd in Japan. Wil jij mij sponsoren met een kop koffie, een bak noedels of een hostelnacht? Klik dan hieronder!</p>
         <p class="lead" data-l="en">On 6 December I’m throwing myself into the <a href="https://singaporeinternationalmarathon.com" target="_blank" rel="noopener">Singapore BYD Marathon</a> to raise money for my time in Japan. Would you sponsor me with a cup of coffee, a bowl of noodles or a night in a hostel? Click below!</p>
         <div class="progress" aria-live="polite">
-          <div class="progress-top"><strong class="p-raised">€0</strong><span data-l="nl">van €1.280 opgehaald</span><span data-l="en">of €1,280 raised</span></div>
+          <div class="progress-top"><strong class="p-raised">€0</strong><span data-l="nl">van €750 opgehaald</span><span data-l="en">of €750 raised</span></div>
           <div class="progress-track"><div class="progress-fill"></div></div>
           <p class="progress-note p-first"><span data-l="nl">Wees de eerste sponsor!</span><span data-l="en">Be the very first sponsor!</span></p>
           <p class="progress-note p-thanks" hidden><span data-l="nl">Dankjewel aan iedereen die al gesponsord heeft!</span><span data-l="en">Thank you to everyone who has sponsored already!</span></p>
@@ -708,40 +725,40 @@
     </div>
 
     <button class="budget-toggle" id="begroting-knop" aria-expanded="false" aria-controls="m-begroting">
-      <span><span data-l="nl">📒 Bekijk de begroting · €1.280 (exclusief DUO hè)</span><span data-l="en">📒 See the budget · €1,280 (excluding my student grant, mind you)</span></span><span class="chev">⌄</span>
+      <span><span data-l="nl">📒 Bekijk de begroting · €1.050</span><span data-l="en">📒 See the budget · €1,050</span></span><span class="chev">⌄</span>
     </button>
     <div class="more" id="m-begroting"><div class="more-in"><div class="budget">
-      <div class="bar" role="img" aria-label="300 / 500 / 480 EUR">
-        <i style="width:23.4%;background:#7fa0d6"></i><i style="width:39.1%;background:#e07a5f"></i><i style="width:37.5%;background:#9cb868"></i>
+      <div class="bar" role="img" aria-label="250 / 410 / 390 EUR">
+        <i style="width:23.8%;background:#7fa0d6"></i><i style="width:39.05%;background:#e07a5f"></i><i style="width:37.15%;background:#9cb868"></i>
       </div>
-      <div class="budget-key"><span style="--c:#7fa0d6"><span data-l="nl">Reizen €300</span><span data-l="en">Travel €300</span></span><span style="--c:#e07a5f"><span data-l="nl">Accommodatie €500</span><span data-l="en">Accommodation €500</span></span><span style="--c:#9cb868"><span data-l="nl">Leven €480</span><span data-l="en">Living €480</span></span></div>
+      <div class="budget-key"><span style="--c:#7fa0d6"><span data-l="nl">Reizen €250</span><span data-l="en">Travel €250</span></span><span style="--c:#e07a5f"><span data-l="nl">Accommodatie €410</span><span data-l="en">Accommodation €410</span></span><span style="--c:#9cb868"><span data-l="nl">Leven €390</span><span data-l="en">Living €390</span></span></div>
       <div class="bcols">
-        <div class="bcol" style="--c:#7fa0d6"><h3><span><span data-l="nl">Reizen</span><span data-l="en">Travel</span></span><span>€300</span></h3><table>
-          <tr><td><span data-l="nl">Vervoer binnen Tokyo</span><span data-l="en">Getting around Tokyo</span></td><td>€70</td></tr>
-          <tr><td>Tokyo → Hakone</td><td>€40</td></tr>
-          <tr><td>Hakone → Kyoto</td><td>€50</td></tr>
+        <div class="bcol" style="--c:#7fa0d6"><h3><span><span data-l="nl">Reizen</span><span data-l="en">Travel</span></span><span>€250</span></h3><table>
+          <tr><td><span data-l="nl">Vervoer binnen Tokyo</span><span data-l="en">Getting around Tokyo</span></td><td>€55</td></tr>
+          <tr><td>Tokyo → Hakone</td><td>€35</td></tr>
+          <tr><td>Hakone → Kyoto</td><td>€40</td></tr>
           <tr><td>Kyoto → Osaka</td><td>€10</td></tr>
-          <tr><td>Osaka → Hiroshima</td><td>€70</td></tr>
-          <tr><td>Hiroshima → Fukuoka</td><td>€60</td></tr>
+          <tr><td>Osaka → Hiroshima</td><td>€60</td></tr>
+          <tr><td>Hiroshima → Fukuoka</td><td>€50</td></tr>
         </table></div>
-        <div class="bcol" style="--c:#e07a5f"><h3><span><span data-l="nl">Accommodatie</span><span data-l="en">Accommodation</span></span><span>€500</span></h3><table>
-          <tr><td><span data-l="nl">Tokyo (12 nachten)</span><span data-l="en">Tokyo (12 nights)</span></td><td>€150</td></tr>
-          <tr><td>Ryokan</td><td>€40</td></tr>
-          <tr><td><span data-l="nl">Kyoto (5 nachten)</span><span data-l="en">Kyoto (5 nights)</span></td><td>€100</td></tr>
-          <tr><td><span data-l="nl">Osaka (6 nachten)</span><span data-l="en">Osaka (6 nights)</span></td><td>€70</td></tr>
-          <tr><td><span data-l="nl">Tempelnacht</span><span data-l="en">Temple stay</span></td><td>€50</td></tr>
-          <tr><td><span data-l="nl">Hiroshima (2 nachten)</span><span data-l="en">Hiroshima (2 nights)</span></td><td>€40</td></tr>
-          <tr><td><span data-l="nl">Fukuoka (2 nachten)</span><span data-l="en">Fukuoka (2 nights)</span></td><td>€50</td></tr>
+        <div class="bcol" style="--c:#e07a5f"><h3><span><span data-l="nl">Accommodatie</span><span data-l="en">Accommodation</span></span><span>€410</span></h3><table>
+          <tr><td><span data-l="nl">Tokyo (12 nachten)</span><span data-l="en">Tokyo (12 nights)</span></td><td>€125</td></tr>
+          <tr><td>Ryokan</td><td>€35</td></tr>
+          <tr><td><span data-l="nl">Kyoto (5 nachten)</span><span data-l="en">Kyoto (5 nights)</span></td><td>€80</td></tr>
+          <tr><td><span data-l="nl">Osaka (6 nachten)</span><span data-l="en">Osaka (6 nights)</span></td><td>€55</td></tr>
+          <tr><td><span data-l="nl">Tempelnacht</span><span data-l="en">Temple stay</span></td><td>€40</td></tr>
+          <tr><td><span data-l="nl">Hiroshima (2 nachten)</span><span data-l="en">Hiroshima (2 nights)</span></td><td>€35</td></tr>
+          <tr><td><span data-l="nl">Fukuoka (2 nachten)</span><span data-l="en">Fukuoka (2 nights)</span></td><td>€40</td></tr>
         </table></div>
-        <div class="bcol" style="--c:#9cb868"><h3><span><span data-l="nl">Leven</span><span data-l="en">Living</span></span><span>€480</span></h3><table>
-          <tr><td><span data-l="nl">Musea en tempels</span><span data-l="en">Museums and temples</span></td><td>€80</td></tr>
-          <tr><td><span data-l="nl">Eten en drinken</span><span data-l="en">Food and drinks</span></td><td>€300</td></tr>
-          <tr><td><span data-l="nl">Overige activiteiten</span><span data-l="en">Other activities</span></td><td>€100</td></tr>
+        <div class="bcol" style="--c:#9cb868"><h3><span><span data-l="nl">Leven</span><span data-l="en">Living</span></span><span>€390</span></h3><table>
+          <tr><td><span data-l="nl">Musea en tempels</span><span data-l="en">Museums and temples</span></td><td>€65</td></tr>
+          <tr><td><span data-l="nl">Eten en drinken</span><span data-l="en">Food and drinks</span></td><td>€245</td></tr>
+          <tr><td><span data-l="nl">Overige activiteiten</span><span data-l="en">Other activities</span></td><td>€80</td></tr>
         </table></div>
       </div>
-      <div class="btotal"><span><span data-l="nl">Totaal</span><span data-l="en">Total</span></span><span><span data-l="nl">€1.280</span><span data-l="en">€1,280</span></span></div>
-      <p class="duo" data-l="nl">Maar hey, ik krijg wel nog DUO! Geen zorgen ;)</p>
-      <p class="duo" data-l="en">But hey, I still get my student grant! No worries ;)</p>
+      <div class="btotal"><span><span data-l="nl">Totaal</span><span data-l="en">Total</span></span><span><span data-l="nl">€1.050</span><span data-l="en">€1,050</span></span></div>
+      <p class="duo" data-l="nl">Hiervan betaal ik zelf €300. De overige <b>€750</b> hoop ik met jullie hulp op te halen!</p>
+      <p class="duo" data-l="en">I’m paying €300 of this myself. The other <b>€750</b> I hope to raise with your help!</p>
     </div></div></div>
   </div>
 </section>
@@ -797,7 +814,7 @@
 
   // >>> Opgehaald bedrag: pas dit getal aan (in euro's) <<<
   const RAISED = 0;
-  const GOAL = 1280;
+  const GOAL = 750;
   (function(){
     const pct = Math.min(100, RAISED / GOAL * 100);
     document.querySelectorAll(".p-raised").forEach(el => el.innerHTML = '<span data-l="nl">€' + RAISED.toLocaleString("nl-NL") + '</span><span data-l="en">€' + RAISED.toLocaleString("en-GB") + '</span>');
