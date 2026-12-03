@@ -236,6 +236,13 @@
   .lang button{font:700 13px var(--sans);letter-spacing:.04em;padding:6px 12px;background:none;border:0;cursor:pointer;color:var(--ink)}
   .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 
+  /* ---------- Voortgang ---------- */
+  .progress{margin-top:26px;max-width:460px}
+  .progress-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px;color:#e9e1d3}
+  .progress-top strong{font-family:var(--serif);font-size:32px;color:#fff;line-height:1}
+  .progress-track{height:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+  .progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff8a7a,var(--red));transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+  .progress-note{margin-top:10px;font-size:15px;color:#ffb4a8}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -252,7 +259,7 @@
       <ul>
         <li><a href="#waarom"><span data-l="nl">Waarom Japan</span><span data-l="en">Why Japan</span></a></li>
         <li><a href="#route"><span data-l="nl">De route</span><span data-l="en">The route</span></a></li>
-        <li><a href="#doneer"><span data-l="nl">Doneer</span><span data-l="en">Donate</span></a></li>
+        <li><a href="#doneer"><span data-l="nl">Sponsor</span><span data-l="en">Sponsor</span></a></li>
         <li><a href="#begroting-knop"><span data-l="nl">Begroting</span><span data-l="en">Budget</span></a></li>
       </ul>
       <div class="lang" role="group" aria-label="Taal / Language">
@@ -263,7 +270,7 @@
   </div>
 </nav>
 
-<a class="btn fab" data-bmc href="#" target="_blank" rel="noopener"><span class="cup">☕</span> <span data-l="nl">Doneer nu</span><span data-l="en">Donate now</span></a>
+<a class="btn fab" data-bmc href="#" target="_blank" rel="noopener"><span class="cup">☕</span> <span data-l="nl">Sponsor nu</span><span data-l="en">Sponsor now</span></a>
 
 <!-- ================= HERO ================= -->
 <header class="hero" id="top">
@@ -599,9 +606,15 @@
       <div>
         <p class="kicker"><span data-l="nl">Geld ophalen</span><span data-l="en">Fundraising</span></p>
         <h2><span data-l="nl">Help mij naar Japan</span><span data-l="en">Help me get to Japan</span></h2>
-        <p class="lead" data-l="nl">Op 6 december werp ik mezelf op de <a href="https://singaporeinternationalmarathon.com" target="_blank" rel="noopener">Singapore BYD Marathon</a> om geld op te halen voor mijn tijd in Japan. Wil jij bijdragen in de vorm van een kop koffie, noedels of een hostelnacht? Klik dan hieronder!</p>
-        <p class="lead" data-l="en">On 6 December I’m throwing myself into the <a href="https://singaporeinternationalmarathon.com" target="_blank" rel="noopener">Singapore BYD Marathon</a> to raise money for my time in Japan. Would you like to contribute a cup of coffee, some noodles or a night in a hostel? Click below!</p>
-        <a class="btn" data-bmc href="#" target="_blank" rel="noopener">☕ <span data-l="nl">Doneer via Buy Me a Coffee</span><span data-l="en">Donate via Buy Me a Coffee</span></a>
+        <p class="lead" data-l="nl">Op 6 december werp ik mezelf op de <a href="https://singaporeinternationalmarathon.com" target="_blank" rel="noopener">Singapore BYD Marathon</a> om geld op te halen voor mijn tijd in Japan. Wil jij mij sponsoren met een kop koffie, een bak noedels of een hostelnacht? Klik dan hieronder!</p>
+        <p class="lead" data-l="en">On 6 December I’m throwing myself into the <a href="https://singaporeinternationalmarathon.com" target="_blank" rel="noopener">Singapore BYD Marathon</a> to raise money for my time in Japan. Would you sponsor me with a cup of coffee, a bowl of noodles or a night in a hostel? Click below!</p>
+        <div class="progress" aria-live="polite">
+          <div class="progress-top"><strong class="p-raised">€0</strong><span data-l="nl">van €1.280 opgehaald</span><span data-l="en">of €1,280 raised</span></div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <p class="progress-note p-first"><span data-l="nl">Wees de eerste sponsor!</span><span data-l="en">Be the very first sponsor!</span></p>
+          <p class="progress-note p-thanks" hidden><span data-l="nl">Dankjewel aan iedereen die al gesponsord heeft!</span><span data-l="en">Thank you to everyone who has sponsored already!</span></p>
+        </div>
+        <a class="btn" data-bmc href="#" target="_blank" rel="noopener">☕ <span data-l="nl">Sponsor mijn marathon</span><span data-l="en">Sponsor my marathon</span></a>
       </div>
       <figure class="photo"><img src="img/soph-2.jpg" alt="Soof"><figcaption><span data-l="nl">Alvast heel erg bedankt!</span><span data-l="en">Thank you so much in advance!</span></figcaption></figure>
     </div>
@@ -649,7 +662,7 @@
 <section class="thanks">
   <div class="wrap">
     <h2 style="font-size:clamp(34px,5vw,52px);margin-bottom:24px">Arigatō!</h2>
-    <a class="btn" data-bmc href="#" target="_blank" rel="noopener">☕ <span data-l="nl">Doneer nu</span><span data-l="en">Donate now</span></a>
+    <a class="btn" data-bmc href="#" target="_blank" rel="noopener">☕ <span data-l="nl">Sponsor nu</span><span data-l="en">Sponsor now</span></a>
   </div>
 </section>
 <footer><span data-l="nl">Soof → Japan · 9 december 2026 – 8 januari 2027</span><span data-l="en">Soof → Japan · 9 December 2026 – 8 January 2027</span></footer>
@@ -658,6 +671,18 @@
   // >>> Plak hier je Buy Me a Coffee-link <<<
   const BMC_URL = "https://www.buymeacoffee.com/";
   document.querySelectorAll("[data-bmc]").forEach(a => a.href = BMC_URL);
+
+  // >>> Opgehaald bedrag: pas dit getal aan (in euro's) <<<
+  const RAISED = 0;
+  const GOAL = 1280;
+  (function(){
+    const pct = Math.min(100, RAISED / GOAL * 100);
+    document.querySelectorAll(".p-raised").forEach(el => el.innerHTML = '<span data-l="nl">€' + RAISED.toLocaleString("nl-NL") + '</span><span data-l="en">€' + RAISED.toLocaleString("en-GB") + '</span>');
+    const fill = document.querySelector(".progress-fill");
+    if (fill) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { fill.style.width = Math.max(pct, RAISED > 0 ? 3 : 0) + "%"; o.disconnect(); } }).observe(fill);
+    document.querySelector(".p-first").hidden = RAISED > 0;
+    document.querySelector(".p-thanks").hidden = RAISED === 0;
+  })();
 
   // Uitvouwblokken: elke knop met aria-controls opent/sluit zijn blok (NL- en EN-knop delen hetzelfde blok)
   document.querySelectorAll(".more").forEach(p => p.inert = true);
