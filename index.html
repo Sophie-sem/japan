@@ -110,6 +110,25 @@
   .hero-route path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
   .hero-skyline{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;z-index:1;color:var(--paper);pointer-events:none;display:block}
 
+
+  /* ---------- Sponsor-keuzevenster ---------- */
+  .pay-dialog{border:0;padding:0;border-radius:22px;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--card);color:var(--ink);box-shadow:0 24px 70px rgba(10,14,60,.4)}
+  .pay-dialog::backdrop{background:rgba(16,24,102,.55);backdrop-filter:blur(3px)}
+  .pay-in{padding:28px 24px 22px;position:relative}
+  .pay-dialog h2{font-size:clamp(26px,5vw,32px);margin:0 36px 6px 0}
+  .pay-intro{color:var(--muted);margin:0 0 20px;font-size:16px}
+  .pay-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--paper-2);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+  .pay-close:hover{background:var(--line)}
+  .pay-list{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+  .pay-opt{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);background:#fff;transition:border-color .15s,transform .15s,box-shadow .15s}
+  .pay-opt:hover{border-color:#ff6a1a;transform:translateY(-1px);box-shadow:var(--shadow)}
+  .pay-badge{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;font-family:var(--sans)}
+  .pay-txt{flex:1;min-width:0}
+  .pay-txt b{display:block;font-size:17px}
+  .pay-txt span{font-size:14px;color:var(--muted)}
+  .pay-arrow{flex:none;color:#ff6a1a;font-weight:700;font-size:20px}
+  .pay-note{margin:16px 0 0;font-size:13px;color:var(--muted);text-align:center}
+
   /* ---------- Section basics ---------- */
   section{position:relative}
   .section{padding:80px 0}
@@ -292,7 +311,7 @@
   </div>
 </nav>
 
-<a class="btn fab" data-bmc href="#" target="_blank" rel="noopener"><span class="cup">☕</span> <span data-l="nl">Sponsor nu</span><span data-l="en">Sponsor now</span></a>
+<a class="btn fab" data-sponsor href="#doneer"><span class="cup">☕</span> <span data-l="nl">Sponsor nu</span><span data-l="en">Sponsor now</span></a>
 
 <!-- ================= HERO ================= -->
 <header class="hero" id="top">
@@ -312,7 +331,7 @@
       <p class="ask" data-l="nl">Wil jij een <em>koffietje</em> sponsoren?</p>
       <p class="ask" data-l="en">Would you sponsor a <em>coffee</em>?</p>
       <div class="cta-row">
-        <a class="btn" data-bmc href="#" target="_blank" rel="noopener">☕ <span data-l="nl">Sponsor een koffietje voor Soof</span><span data-l="en">Sponsor a coffee for Soof</span></a>
+        <a class="btn" data-sponsor href="#doneer">☕ <span data-l="nl">Sponsor een koffietje voor Soof</span><span data-l="en">Sponsor a coffee for Soof</span></a>
         <a class="btn ghost" href="#route"><span data-l="nl">Bekijk de reis ↓</span><span data-l="en">See the trip ↓</span></a>
       </div>
     </div>
@@ -683,7 +702,7 @@
           <p class="progress-note p-first"><span data-l="nl">Wees de eerste sponsor!</span><span data-l="en">Be the very first sponsor!</span></p>
           <p class="progress-note p-thanks" hidden><span data-l="nl">Dankjewel aan iedereen die al gesponsord heeft!</span><span data-l="en">Thank you to everyone who has sponsored already!</span></p>
         </div>
-        <a class="btn" data-bmc href="#" target="_blank" rel="noopener">☕ <span data-l="nl">Sponsor mijn marathon</span><span data-l="en">Sponsor my marathon</span></a>
+        <a class="btn" data-sponsor href="#doneer">☕ <span data-l="nl">Sponsor mijn marathon</span><span data-l="en">Sponsor my marathon</span></a>
       </div>
       <figure class="photo"><img src="img/soph-2.jpg" alt="Soof"><figcaption><span data-l="nl">Alvast heel erg bedankt!</span><span data-l="en">Thank you so much in advance!</span></figcaption></figure>
     </div>
@@ -731,15 +750,50 @@
 <section class="thanks">
   <div class="wrap">
     <h2 style="font-size:clamp(34px,5vw,52px);margin-bottom:24px">Arigatō!</h2>
-    <a class="btn" data-bmc href="#" target="_blank" rel="noopener">☕ <span data-l="nl">Sponsor nu</span><span data-l="en">Sponsor now</span></a>
+    <a class="btn" data-sponsor href="#doneer">☕ <span data-l="nl">Sponsor nu</span><span data-l="en">Sponsor now</span></a>
   </div>
 </section>
 <footer><span data-l="nl">Soof → Japan · 9 december 2026 – 8 januari 2027</span><span data-l="en">Soof → Japan · 9 December 2026 – 8 January 2027</span></footer>
 
+<!-- ================= SPONSOR-KEUZE ================= -->
+<dialog class="pay-dialog" id="sponsor-keuze" aria-labelledby="pay-title">
+  <div class="pay-in">
+    <button type="button" class="pay-close" data-close aria-label="Sluiten / Close">×</button>
+    <h2 id="pay-title"><span data-l="nl">Hoe wil je sponsoren?</span><span data-l="en">How would you like to sponsor?</span></h2>
+    <p class="pay-intro"><span data-l="nl">Kies wat voor jou het makkelijkst is. Je kiest zelf het bedrag. Elke euro telt!</span><span data-l="en">Pick whatever is easiest for you. You choose the amount. Every euro counts!</span></p>
+    <ul class="pay-list">
+      <li><a class="pay-opt" href="https://bunq.me/SophieEleonoreMargue" target="_blank" rel="noopener">
+        <span class="pay-badge" style="background:linear-gradient(135deg,#3394d7,#2ab36c 45%,#f6b93b 75%,#e5463b)">b</span>
+        <span class="pay-txt"><b>bunq</b><span data-l="nl">iDEAL of creditcard. Werkt ook vanuit het buitenland (creditcard vanaf €10)</span><span data-l="en">iDEAL or credit card. Works from abroad too (card from €10)</span></span>
+        <span class="pay-arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="pay-opt" href="https://revolut.me/svanarum" target="_blank" rel="noopener">
+        <span class="pay-badge" style="background:#111">R</span>
+        <span class="pay-txt"><b>Revolut</b><span data-l="nl">Heb je Revolut? Dan ben je in twee tikken klaar</span><span data-l="en">Got Revolut? You’re done in two taps</span></span>
+        <span class="pay-arrow" aria-hidden="true">→</span></a></li>
+      <li data-tikkie><a class="pay-opt" href="https://tikkie.me/pay/7be8shs7ij1sef4tl5j6" target="_blank" rel="noopener">
+        <span class="pay-badge" style="background:#4b2a86">T</span>
+        <span class="pay-txt"><b>Tikkie</b><span data-l="nl">Snel met iDEAL via je eigen Nederlandse bank</span><span data-l="en">Quick iDEAL payment via a Dutch bank</span></span>
+        <span class="pay-arrow" aria-hidden="true">→</span></a></li>
+    </ul>
+    <p class="pay-note"><span data-l="nl">De betaalpagina opent in een nieuw tabblad. Dankjewel! ☕</span><span data-l="en">The payment page opens in a new tab. Thank you! ☕</span></p>
+  </div>
+</dialog>
+
 <script>
-  // >>> Plak hier je Buy Me a Coffee-link <<<
-  const BMC_URL = "https://www.buymeacoffee.com/";
-  document.querySelectorAll("[data-bmc]").forEach(a => a.href = BMC_URL);
+  // Sponsorknoppen openen het keuzevenster (bunq / Revolut / Tikkie)
+  // >>> Tikkie-link verloopt: na deze datum verdwijnt de Tikkie-optie vanzelf <<<
+  const TIKKIE_EXPIRES = new Date("2026-12-17T23:59:59+01:00");
+  const payDialog = document.getElementById("sponsor-keuze");
+  if (new Date() > TIKKIE_EXPIRES) document.querySelectorAll("[data-tikkie]").forEach(el => el.remove());
+  document.querySelectorAll("[data-sponsor]").forEach(a => a.addEventListener("click", e => {
+    if (!payDialog || typeof payDialog.showModal !== "function") return; // val terug op #doneer
+    e.preventDefault();
+    payDialog.showModal();
+  }));
+  if (payDialog) {
+    payDialog.querySelector("[data-close]").addEventListener("click", () => payDialog.close());
+    payDialog.addEventListener("click", e => { if (e.target === payDialog) payDialog.close(); });
+  }
 
   // >>> Opgehaald bedrag: pas dit getal aan (in euro's) <<<
   const RAISED = 0;
